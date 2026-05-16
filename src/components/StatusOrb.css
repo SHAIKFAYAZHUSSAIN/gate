@@ -1,0 +1,55 @@
+/* ── Status Orb ─────────────────────────────────────────── */
+
+.status-orb {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.status-orb--small {
+  width: 120px;
+  height: 60px;
+}
+
+.status-orb--large {
+  width: 200px;
+  height: 120px;
+}
+
+.status-orb__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Particle burst overlay — composited on top */
+.status-orb__burst-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Static fallback when physics isn't active */
+.status-orb__static {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px;
+}
+
+.status-orb__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  transition: all var(--duration-base) var(--ease-cinematic);
+}

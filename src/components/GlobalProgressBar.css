@@ -1,0 +1,131 @@
+/* ── Global Progress Bar ────────────────────────────────── */
+
+.global-progress {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  transition: all var(--duration-cinematic) var(--ease-cinematic);
+}
+
+/* Header row */
+.global-progress__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-3);
+}
+
+.global-progress__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.global-progress__label-prefix {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.global-progress__value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.global-progress__percent {
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  margin-left: 2px;
+}
+
+/* Track */
+.global-progress__track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-full);
+  overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.global-progress__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  will-change: width;
+}
+
+/* Milestone tick markers */
+.global-progress__marker {
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 14px;
+  background: var(--text-ghost);
+  transform: translateX(-50%);
+  transition: background var(--duration-base) var(--ease-cinematic);
+}
+
+.global-progress__marker.reached {
+  background: var(--accent-dim);
+}
+
+/* Footer row */
+.global-progress__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: var(--space-3);
+}
+
+.global-progress__milestone-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.global-progress__subjects-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-ghost);
+}
+
+/* Surge markers — taller and amber at 25/50/75 milestones */
+.global-progress__marker.surge-marker {
+  width: 2px;
+  height: 18px;
+  top: -5px;
+}
+
+.global-progress__marker.surge-marker.reached {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-dim);
+}
+
+/* ── Mobile Responsive ──────────────────────────────── */
+@media (max-width: 768px) {
+  .global-progress {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .global-progress__value {
+    font-size: var(--fs-lg);
+  }
+
+  .global-progress__footer {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+}
