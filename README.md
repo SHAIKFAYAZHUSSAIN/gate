@@ -1,16 +1,22 @@
-# React + Vite
+# GATE study tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React dashboard for finding syllabus topics, keeping notes and tracking progress across subjects.
 
-Currently, two official plugins are available:
+## Try it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Search for a topic, open its subject card, update a subtopic and add a note. Reload the same browser tab to check that your changes persist.
 
-## React Compiler
+The [dashboard hook](src/hooks/useDashboardState.js) stores progress in browser local storage. Clearing site data removes local changes. Progress does not automatically follow you to another device.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+See [App.jsx](src/App.jsx) for the search, subject cards and detail view.
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+With Node.js and npm installed, run from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by the development server. Run `npm run build` to check the production build.
